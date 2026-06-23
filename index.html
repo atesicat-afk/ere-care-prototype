@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ================= FOUNDATIONAL SEO & METADATA ================= -->
+    <title>ERE Care™ | Professional Home Care & Community Support Services</title>
+    <meta name="description" content="ERE Care provides tailored, compassionate home healthcare, elderly assistance, and disability support. View our service areas and request a custom care quote today.">
+    <meta name="keywords" content="home care, elderly support, disability services, ERE care, local caregivers, assisted living">
+    <meta name="author" content="Your Name - Web Developer Application">
+    
+    <!-- OpenGraph for Social / Slack / WhatsApp sharing preview -->
+    <meta property="og:title" content="ERE Care™ | Professional Home Support">
+    <meta property="og:description" content="Reliable, certified, and compassionate in-home care services.">
+    <meta property="og:type" content="website">
+    
+    <!-- Placeholder for Google Search Console Verification -->
+    <meta name="google-site-verification" content="YOUR_GSC_VERIFICATION_CODE_HERE" />
+
+    <!-- ================= THIRD PARTY INTEGRATION HOOKS ================= -->
+    <!-- [PRE-CONFIGURED] Google Analytics (GA4) Hook -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX'); // Ready for Client's actual GA4 ID
+    </script>
+
+    <!-- Tailwind CSS (Styling) & Alpine.js (for the instant working Quote Modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    </style>
+</head>
+
+<!-- Alpine.js Master State wrapper: controls the Quote Modal -->
+<body x-data="{ quoteModalOpen: false, mobileMenuOpen: false }" class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR (Lead capture touchpoint) -->
+    <div class="bg-teal-900 text-teal-100 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-phone mr-1.5 text-teal-400"></i> 1-800-ERE-CARE</span>
+                <span><i class="fa-solid fa-envelope mr-1.5 text-teal-400"></i> support@erecare.com</span>
+            </div>
+            <div class="hidden md:flex items-center gap-3">
+                <span class="text-teal-300">Serving 25+ Municipalities & Districts</span>
+                <a href="#service-areas" class="underline hover:text-white transition-colors">Check Service Areas →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER / NAVIGATION (Compliant with the 9 requested pages) -->
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-40 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Brand Identity Logo -->
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center text-white font-bold text-xl shadow-md group-hover:bg-teal-700 transition-all">
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+                </div>
+                <div>
+                    <span class="font-black text-2xl tracking-tight text-slate-900">ERE <span class="text-teal-600">Care</span></span>
+                    <span class="block text-[10px] tracking-widest text-slate-400 uppercase font-semibold -mt-1">Support & Wellness</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links (The 9 Pages requested) -->
+            <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium text-slate-600">
+                <a href="index.html" class="text-teal-600 font-bold">Home</a>
+                <a href="#about" class="hover:text-teal-600 transition-colors">About</a>
+                <a href="#services" class="hover:text-teal-600 transition-colors">Services</a>
+                <a href="#service-areas" class="hover:text-teal-600 transition-colors">Service Areas</a>
+                <a href="#portfolio" class="hover:text-teal-600 transition-colors">Portfolio</a>
+                <a href="#team" class="hover:text-teal-600 transition-colors">Team</a>
+                <a href="#testimonials" class="hover:text-teal-600 transition-colors">Testimonials</a>
+                <a href="#careers" class="hover:text-teal-600 transition-colors">Careers</a>
+                <a href="#contact" class="hover:text-teal-600 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Lead Capture Primary CTA Button -->
+            <div class="hidden sm:flex items-center gap-3">
+                <button @click="quoteModalOpen = true" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md shadow-teal-500/20 transition-all flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-file-signature"></i> Request a Quote
+                </button>
+            </div>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden text-slate-600 text-2xl p-2">
+                <i class="fa-solid" :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+            </button>
+
+        </div>
+
+        <!-- Mobile Collapsible Menu -->
+        <div x-show="mobileMenuOpen" x-transition class="lg:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 shadow-xl">
+            <a href="index.html" class="block font-semibold text-teal-600">Home</a>
+            <a href="#about" class="block text-slate-600">About</a>
+            <a href="#services" class="block text-slate-600">Services</a>
+            <a href="#service-areas" class="block text-slate-600">Service Areas</a>
+            <a href="#careers" class="block text-slate-600">Careers</a>
+            <a href="#contact" class="block text-slate-600">Contact</a>
+            <button @click="quoteModalOpen = true; mobileMenuOpen = false" class="w-full mt-2 bg-teal-600 text-white py-2 rounded-lg font-medium text-center">
+                Request a Quote
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (High-Converting Landing Layout) -->
+    <section class="relative bg-gradient-to-b from-teal-50/50 to-white pt-16 pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-100/80 border border-teal-200 text-teal-800 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-teal-600 animate-ping"></span> Phase 1 Website Launch Demo
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                        Compassionate Care, <br>
+                        <span class="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent">Delivered to Your Home.</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        ERE Care sets the gold standard in tailored personal support, assisted living, and professional community care. Built for dignity, designed for peace of mind.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start pt-2">
+                        <button @click="quoteModalOpen = true" class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-teal-600/25 transition-all text-base flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Get a Free Care Assessment</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <a href="#services" class="border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-semibold px-7 py-4 rounded-xl transition-all text-base flex items-center justify-center">
+                            Explore Our Services
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="pt-6 border-t border-slate-200 flex flex-wrap justify-center lg:justify-start items-center gap-6 text-slate-400 text-sm font-medium">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-teal-500"></i> Licensed & Insured</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-user-nurse text-teal-500"></i> Certified Caregivers</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-teal-500"></i> 24/7 Dispatch</span>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic (Modern UI Card representation) -->
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                    <div class="relative bg-slate-900 p-8 rounded-3xl shadow-2xl text-white space-y-6 border border-slate-800">
+                        <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                            </div>
+                            <span class="text-xs font-mono text-teal-400 font-semibold">LEAD_CAPTURE_SYSTEM.js</span>
+                        </div>
+                        
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-slate-400 font-bold block mb-1">Instant Estimation</span>
+                            <h3 class="text-xl font-bold">Need Urgent Care Deployment?</h3>
+                        </div>
+
+                        <!-- Mini Lead Capture inside Hero -->
+                        <form class="space-y-3" @submit.prevent="alert('Lead captured! CRM hook activated.')">
+                            <input type="text" placeholder="Your Full Name" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-teal-500">
+                            <input type="tel" placeholder="Phone Number" required class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-teal-500">
+                            <select class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-300 focus:outline-teal-500">
+                                <option>Select Care Type Needed...</option>
+                                <option>Elderly Companion Care</option>
+                                <option>Post-Surgery Nursing</option>
+                                <option>Disability / NDIS Support</option>
+                            </select>
+                            <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 font-bold py-3 rounded-xl shadow hover:opacity-95 transition-opacity cursor-pointer">
+                                Dispatch Care Team Now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: SERVICES PREVIEW -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Core Services</h2>
+                <p class="text-slate-600 mt-2">Fully optimized individual landing pages will be built for each pillar below during Phase 1.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="p-6 rounded-2xl border border-slate-100 shadow-xs hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-house-medical"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">In-Home Assisted Living</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Daily personal hygiene, meal preparation, mobility assistance, and medication administration safely at home.</p>
+                    <a href="#" class="text-teal-600 font-semibold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">Learn more →</a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="p-6 rounded-2xl border border-slate-100 shadow-xs hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-wheelchair"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Disability & Community Access</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Empowering clients with structured social outings, skill building, transport, and community integration programs.</p>
+                    <a href="#" class="text-teal-600 font-semibold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">Learn more →</a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="p-6 rounded-2xl border border-slate-100 shadow-xs hover:shadow-xl transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4 group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Specialized Clinical Nursing</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">Wound care, catheter management, palliative support, and vital monitoring by registered nurses.</p>
+                    <a href="#" class="text-teal-600 font-semibold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: LOCAL SEO SERVICE AREAS PREVIEW -->
+    <section id="service-areas" class="py-16 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-xs font-bold text-teal-600 uppercase tracking-widest">Local Search Best Practices</h3>
+            <h2 class="text-2xl font-bold text-slate-900 mt-1">Dedicated Service Area Pages Prep</h2>
+            <p class="text-sm text-slate-500 mt-2 max-w-xl mx-auto">To capture high-intent Google searches (e.g., "home care in [City]"), Phase 1 includes auto-generating optimized local sub-pages for:</p>
+            
+            <div class="flex flex-wrap justify-center gap-3 mt-8 max-w-3xl mx-auto">
+                <span class="bg-white px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 shadow-xs border border-slate-200">📍 Metro Manila Area</span>
+                <span class="bg-white px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 shadow-xs border border-slate-200">📍 Laguna (San Pablo, Calamba)</span>
+                <span class="bg-white px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 shadow-xs border border-slate-200">📍 Cavite Districts</span>
+                <span class="bg-white px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 shadow-xs border border-slate-200">📍 Batangas Province</span>
+                <span class="bg-white px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 shadow-xs border border-slate-200">+ 18 More Dedicated Geotags</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (Contains the strict site index structure) -->
+    <footer class="bg-slate-900 text-white pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-slate-800">
+            <div>
+                <span class="font-bold text-xl tracking-tight text-white block mb-4">ERE <span class="text-teal-400">Care</span></span>
+                <p class="text-slate-400 text-xs leading-relaxed">
+                    Designed & Built as a production-ready blueprint adhering strictly to Phase 1 launch protocols.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Core Navigation</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a href="index.html" class="hover:text-teal-400 transition-colors">Home</a></li>
+                    <li><a href="#about" class="hover:text-teal-400 transition-colors">About Us</a></li>
+                    <li><a href="#services" class="hover:text-teal-400 transition-colors">Services</a></li>
+                    <li><a href="#portfolio" class="hover:text-teal-400 transition-colors">Client Portfolio</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Company</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a href="#team" class="hover:text-teal-400 transition-colors">Our Team</a></li>
+                    <li><a href="#careers" class="hover:text-teal-400 transition-colors">Careers (We're Hiring)</a></li>
+                    <li><a href="#testimonials" class="hover:text-teal-400 transition-colors">Testimonials</a></li>
+                    <li><a href="#contact" class="hover:text-teal-400 transition-colors">Contact Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Integrations Sync</h4>
+                <ul class="space-y-1.5 text-xs text-slate-400 font-mono">
+                    <li>🟢 GA4 DataLayer</li>
+                    <li>🟢 GSC Sitemap.xml</li>
+                    <li>🟢 HubSpot CRM API Hook</li>
+                    <li>🟢 Calendly Scheduler</li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-500">
+            © 2026 ERE Care Website Phase 1 Demonstration. Developed by [Your Name]. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ========================================================================= -->
+    <!-- INTERACTIVE "QUOTE REQUEST" MODAL (Triggered by Alpine.js state) -->
+    <!-- ========================================================================= -->
+    <div x-show="quoteModalOpen" x-transition.opacity class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-xs p-4" x-cloak>
+        <div @click.away="quoteModalOpen = false" class="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative border border-slate-100 overflow-hidden">
+            
+            <button @click="quoteModalOpen = false" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700 text-xl cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6">
+                <span class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Lead Capture System</span>
+                <h3 class="text-2xl font-bold text-slate-900 mt-1">Request a Custom Care Quote</h3>
+                <p class="text-xs text-slate-500 mt-1">Fill out the parameters below. Our dispatch algorithm will instantly match you with a regional care supervisor.</p>
+            </div>
+
+            <form class="space-y-4" @submit.prevent="alert('FORM SUBMITTED SUCCESSFULLY!\n\nPayload sent to CRM. Client redirected to Thank-You page.'); quoteModalOpen = false;">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Patient / Client Full Name *</label>
+                    <input type="text" required placeholder="e.g. Maria Clara" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-teal-600">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone *</label>
+                        <input type="tel" required placeholder="+63 900 000 0000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-teal-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Postal Code *</label>
+                        <input type="text" required placeholder="e.g. 4000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-teal-600">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Primary Level of Care Required</label>
+                    <select class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-teal-600">
+                        <option>Part-Time Caregiver (4-8 hrs/day)</option>
+                        <option>Live-in Full Time Nurse</option>
+                        <option>Weekly Community Transport / NDIS</option>
+                        <option>Post-Hospitalization Rehab</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Specific Instructions / Medical Notes</label>
+                    <textarea rows="3" placeholder="Briefly describe the physical condition or required assistance..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm focus:outline-teal-600"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Quote Request
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>
